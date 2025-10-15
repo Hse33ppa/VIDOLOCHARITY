@@ -1,0 +1,351 @@
+# Technical Specifications for Vidolo Charity Website
+
+## 1. Technology Stack
+
+### Core Framework
+
+- **Next.js 14+** with App Router
+- **React 18+** with TypeScript
+- **Tailwind CSS** for styling and responsive design
+
+
+### UI Libraries & Components
+
+- **shadcn/ui** component library for consistent UI elements
+- **Lucide React** for iconography
+- **Radix UI** primitives (included with shadcn/ui)
+
+
+### Development Tools
+
+- **TypeScript** for type safety
+- **ESLint** and **Prettier** for code quality
+- **Tailwind CSS IntelliSense** for development efficiency
+
+
+## 2. Color Scheme
+
+### Primary Colors
+
+```css
+--primary: #3B4A7A (Navy Blue)
+--primary-foreground: #F5F2E8 (Cream)
+--background: #F9F7CE (Light Yellow-Cream)
+--foreground: #434773 (Dark Blue-Gray)
+```
+
+### Secondary Colors
+
+```css
+--secondary: #F5F2E8 (Cream)
+--secondary-foreground: #434773 (Dark Blue-Gray)
+--muted: #F5F2E8 (Cream)
+--muted-foreground: #434773 (Dark Blue-Gray)
+```
+
+### Footer Specifications
+
+```css
+--footer-background: #F5F2E8 (Cream)
+--footer-text: #434773 (Dark Blue-Gray)
+--footer-border: rgba(67, 71, 115, 0.2)
+```
+
+## 3. Layout Structure
+
+### Grid System
+
+- **Container**: Max-width responsive container with padding
+- **Responsive Breakpoints**:
+
+- Mobile: < 768px
+- Tablet: 768px - 1024px
+- Desktop: > 1024px
+- Large Desktop: > 1400px
+
+
+
+
+
+### Section Layout
+
+```css
+.section-spacing {
+  padding: 4rem 0; /* 64px top/bottom */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+```
+
+## 4. Gradient Border System
+
+### CSS Utilities
+
+```css
+.gradient-border-t {
+  border-top: 1px solid transparent;
+  background: linear-gradient(to right, transparent, rgba(67, 71, 115, 0.1), transparent) top / 100% 1px no-repeat;
+}
+
+.gradient-border-b {
+  border-bottom: 1px solid transparent;
+  background: linear-gradient(to right, transparent, rgba(67, 71, 115, 0.1), transparent) bottom / 100% 1px no-repeat;
+}
+
+.gradient-border-subtle {
+  border: 1px solid transparent;
+  background: 
+    linear-gradient(to right, transparent, rgba(67, 71, 115, 0.05), transparent) top / 100% 1px no-repeat,
+    linear-gradient(to right, transparent, rgba(67, 71, 115, 0.05), transparent) bottom / 100% 1px no-repeat;
+}
+```
+
+### Implementation Strategy
+
+- **Opacity Range**: 0.05 - 0.1 for maximum subtlety
+- **Gradient Direction**: Horizontal (left to right)
+- **Fade Points**: Start and end with transparent
+- **Peak Opacity**: Center of the gradient
+
+
+## 5. Interactive Elements
+
+### Button Specifications
+
+```typescript
+// Primary Button
+className="bg-primary text-primary-foreground hover:bg-primary/90"
+
+// Secondary Button
+className="border border-primary text-primary bg-transparent hover:bg-primary/10"
+
+// Outline Button
+className="border border-input bg-transparent hover:bg-accent hover:text-accent-foreground"
+```
+
+### Hover States
+
+- **Transition Duration**: 200ms ease-in-out
+- **Transform Effects**: Subtle scale (1.02) for cards
+- **Shadow Enhancement**: Increase shadow on hover
+
+
+### Form Redirects
+
+```typescript
+// Volunteer Application Redirect
+const volunteerFormUrl = "https://forms.google.com/volunteer-application"
+
+// Contact Form Redirect
+const contactFormUrl = "https://forms.google.com/contact-form"
+
+// Implementation
+<Button asChild>
+  <a href={volunteerFormUrl} target="_blank" rel="noopener noreferrer">
+    Apply to Volunteer
+  </a>
+</Button>
+```
+
+## 6. Responsive Design Specifications
+
+### Breakpoint System
+
+```css
+/* Mobile First Approach */
+.responsive-grid {
+  grid-template-columns: 1fr; /* Mobile */
+}
+
+@media (min-width: 768px) {
+  .responsive-grid {
+    grid-template-columns: repeat(2, 1fr); /* Tablet */
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-grid {
+    grid-template-columns: repeat(3, 1fr); /* Desktop */
+  }
+}
+
+@media (min-width: 1280px) {
+  .responsive-grid {
+    grid-template-columns: repeat(4, 1fr); /* Large Desktop */
+  }
+}
+```
+
+### Typography Scaling
+
+```css
+/* Responsive Typography */
+.heading-responsive {
+  font-size: 2rem; /* Mobile: 32px */
+}
+
+@media (min-width: 768px) {
+  .heading-responsive {
+    font-size: 2.5rem; /* Tablet: 40px */
+  }
+}
+
+@media (min-width: 1024px) {
+  .heading-responsive {
+    font-size: 3rem; /* Desktop: 48px */
+  }
+}
+```
+
+### Navigation Behavior
+
+- **Desktop**: Horizontal navigation with dropdowns
+- **Mobile**: Hamburger menu with slide-out navigation
+- **Tablet**: Adaptive based on content width
+
+
+## 7. Component Architecture
+
+### File Structure
+
+```plaintext
+/components
+  /ui (shadcn/ui components)
+    - button.tsx
+    - card.tsx
+    - input.tsx
+    - etc.
+  - header.tsx
+  - footer.tsx
+  - animated-counter.tsx
+
+/app
+  - layout.tsx
+  - page.tsx
+  - globals.css
+  /about
+    - page.tsx
+  /team
+    - page.tsx
+  /get-involved
+    - page.tsx
+  /contact
+    - page.tsx
+```
+
+### Component Props Interface
+
+```typescript
+interface PageProps {
+  params: { [key: string]: string }
+  searchParams: { [key: string]: string | string[] | undefined }
+}
+
+interface CardProps {
+  title: string
+  description?: string
+  children: React.ReactNode
+  className?: string
+}
+```
+
+## 8. Performance Specifications
+
+### Image Optimization
+
+- **Next.js Image Component**: Automatic optimization and lazy loading
+- **Placeholder Strategy**: SVG placeholders with dimensions
+- **Format Support**: WebP with fallbacks
+
+
+### Code Splitting
+
+- **Route-based**: Automatic with Next.js App Router
+- **Component-based**: Dynamic imports for heavy components
+- **Bundle Analysis**: Regular monitoring of bundle sizes
+
+
+## 9. Accessibility Requirements
+
+### WCAG 2.1 AA Compliance
+
+- **Color Contrast**: Minimum 4.5:1 ratio for normal text
+- **Focus Management**: Visible focus indicators
+- **Keyboard Navigation**: Full keyboard accessibility
+- **Screen Reader Support**: Proper ARIA labels and semantic HTML
+
+
+### Implementation
+
+```typescript
+// Example accessible button
+<Button
+  aria-label="Donate to support our mission"
+  className="focus:ring-2 focus:ring-primary focus:ring-offset-2"
+>
+  Donate Now
+</Button>
+```
+
+## 10. SEO and Meta Tags
+
+### Next.js Metadata API
+
+```typescript
+export const metadata: Metadata = {
+  title: "Vidolo - Empowering Communities Through Education",
+  description: "Vidolo is dedicated to creating lasting change through education, healthcare, and sustainable development initiatives across underserved communities.",
+  keywords: ["charity", "education", "healthcare", "community development"],
+  openGraph: {
+    title: "Vidolo - Empowering Communities",
+    description: "Creating lasting change through education and healthcare",
+    images: ["/og-image.jpg"],
+  },
+}
+```
+
+## 11. Animation Specifications
+
+### Micro-interactions
+
+```css
+.animated-counter {
+  transition: all 2s ease-out;
+}
+
+.card-hover {
+  transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+```
+
+### Loading States
+
+- **Skeleton Loading**: For content areas
+- **Progressive Enhancement**: Core content loads first
+- **Smooth Transitions**: Between page navigations
+
+
+## 12. Browser Support
+
+### Target Browsers
+
+- **Chrome**: Last 2 versions
+- **Firefox**: Last 2 versions
+- **Safari**: Last 2 versions
+- **Edge**: Last 2 versions
+
+
+### Fallback Strategy
+
+- **CSS Grid**: Flexbox fallbacks
+- **Modern Features**: Progressive enhancement
+- **Polyfills**: Minimal, targeted polyfills only
